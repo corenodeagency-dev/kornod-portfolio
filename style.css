@@ -50,7 +50,7 @@ h2{font-size:23px;font-weight:700;letter-spacing:-.01em}
 .oval{position:relative;border-radius:50%/22%;overflow:hidden;min-height:290px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:22px 18px;text-align:center;background:radial-gradient(120% 90% at 50% 0%,#1c3d54 0%,#112638 62%)}
 .oval:nth-child(2n){background:radial-gradient(120% 90% at 50% 0%,#2ba0a0 0%,#1d7474 62%)}
 .oval:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 2px,transparent 2px 12px)}
-.oval .oghost{position:absolute;top:34%;left:50%;transform:translate(-50%,-50%);font-size:34px;font-weight:700;color:#fff;opacity:.10;white-space:nowrap}
+.oval .oghost{position:absolute;top:25%;left:50%;transform:translate(-50%,-50%);font-size:42px;font-weight:700;color:#fff;opacity:.07;white-space:nowrap}
 .oval .oname{font-size:17px;font-weight:600;position:relative}
 .oval .oline{font-size:11px;color:rgba(255,255,255,.72);margin-top:5px;position:relative;line-height:1.7}
 .oval .otag{position:absolute;top:18px;left:50%;transform:translateX(-50%);font-size:10px;padding:2px 9px;border-radius:20px;background:rgba(255,255,255,.16);color:#fff}
