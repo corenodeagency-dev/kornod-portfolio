@@ -50,6 +50,7 @@ h2{font-size:23px;font-weight:700;letter-spacing:-.01em}
 .oval{position:relative;border-radius:50%/22%;overflow:hidden;min-height:290px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:22px 18px;text-align:center;background:radial-gradient(120% 90% at 50% 0%,#1c3d54 0%,#112638 62%)}
 .oval:nth-child(2n){background:radial-gradient(120% 90% at 50% 0%,#2ba0a0 0%,#1d7474 62%)}
 .oval:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 2px,transparent 2px 12px)}
+.oval .oghost{position:absolute;top:34%;left:50%;transform:translate(-50%,-50%);font-size:34px;font-weight:700;color:#fff;opacity:.10;white-space:nowrap}
 .oval .oname{font-size:17px;font-weight:600;position:relative}
 .oval .oline{font-size:11px;color:rgba(255,255,255,.72);margin-top:5px;position:relative;line-height:1.7}
 .oval .otag{position:absolute;top:18px;left:50%;transform:translateX(-50%);font-size:10px;padding:2px 9px;border-radius:20px;background:rgba(255,255,255,.16);color:#fff}
@@ -83,5 +84,5 @@ footer{background:var(--pale);border-top:1px solid var(--line);padding:30px 0 34
 .band span{display:block;font-size:13px;color:rgba(255,255,255,.66);margin-top:4px}
 .prose p{font-size:14px;color:var(--muted);margin-top:12px;line-height:1.95;max-width:760px}
 .prose h2{margin-top:26px;font-size:18px}
-@media (max-width:960px){.grid{grid-template-columns:1fr 1fr}.big{grid-template-columns:1fr 1fr}.packs{grid-template-columns:1fr 1fr}}
-@media (max-width:720px){nav a:not(.btn-dark){display:none}.grid{grid-template-columns:1fr}.big{grid-template-columns:1fr 1fr;gap:12px}.oval{min-height:220px;padding:18px 12px}.packs{grid-template-columns:1fr}.svcs{grid-template-columns:1fr}.wa{left:12px;padding:9px 14px;font-size:11.5px}.hero{padding:44px 0 40px}.swipe{display:block}}
+@media (max-width:960px){.grid{grid-template-columns:1fr 1fr}.big{grid-template-columns:repeat(4,1fr);gap:12px}.oval{min-height:240px;padding:18px 12px}.oval .oname{font-size:15px}.oval .oline{font-size:10px}.packs{grid-template-columns:1fr 1fr}}
+@media (max-width:720px){nav a:not(.btn-dark){display:none}.grid{grid-template-columns:1fr}.big{display:flex;overflow-x:auto;gap:12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:6px}.big .oval{flex:0 0 76%;scroll-snap-align:start;min-height:270px;padding:20px 14px}.packs{grid-template-columns:1fr}.svcs{grid-template-columns:1fr}.wa{left:12px;padding:9px 14px;font-size:11.5px}.hero{padding:44px 0 40px}.swipe{display:block}}
