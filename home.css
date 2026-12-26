@@ -100,7 +100,7 @@ svg{display:block;max-width:100%}
 .svc-c p{color:var(--mut);font-size:13.5px;line-height:1.8}
 
 /* ---------- before / after ---------- */
-.ba-wrap{border:1px solid var(--line);border-radius:var(--r);background:var(--card2);padding:14px}
+.ba-wrap{border:1px solid var(--line);border-radius:var(--r);background:var(--card2);padding:14px;max-width:700px;margin-inline:auto}
 .ba{position:relative;border-radius:var(--r2);overflow:hidden;aspect-ratio:1/1.06;
   --pos:50%;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:#0A0E18}
 .ba-pane{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px}
@@ -353,8 +353,8 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:28px 0 34px;back
   .cases{grid-template-columns:1fr 1fr}
   .packs{grid-template-columns:1fr 1fr}
   .how{grid-template-columns:1fr 1fr}
-  .ba{aspect-ratio:16/8.4}
-  .post{width:min(268px,42%)}
+  .ba{aspect-ratio:16/9.2}
+  .post{width:min(300px,46%)}
   .cta{padding:36px 30px}
   .gifts{padding:18px 20px}
   .hd-in{height:68px}

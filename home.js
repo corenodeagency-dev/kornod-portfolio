@@ -80,7 +80,7 @@
         if (hinted) return;
         hinted = true;
         gsap.timeline({ delay: 0.25 })
-          .to(hint, { v: 68, duration: 0.9, ease: 'power2.inOut',
+          .to(hint, { v: 34, duration: 0.9, ease: 'power2.inOut',
             onUpdate: function () { if (!box.classList.contains('touched')) setPos(hint.v); } })
           .to(hint, { v: 50, duration: 0.8, ease: 'power2.inOut',
             onUpdate: function () { if (!box.classList.contains('touched')) setPos(hint.v); } });
