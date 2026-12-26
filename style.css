@@ -18,6 +18,7 @@ header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.94);backdro
 nav{display:flex;align-items:center;gap:24px;flex:0 0 auto}
 nav a{font-size:14px;color:var(--ink);opacity:.86;white-space:nowrap}
 nav a:hover,nav a.on{opacity:1;color:var(--teal)}
+.mnav{display:none}
 .btn-dark{background:var(--navy);color:#fff!important;font-size:13px;font-weight:600;padding:9px 18px;border-radius:7px;opacity:1!important;white-space:nowrap}
 .btn-dark:hover{background:var(--navy-2)}
 
@@ -172,6 +173,9 @@ footer{background:var(--pale);border-top:1px solid var(--line);padding:34px 0 78
 @media (max-width:720px){
   nav a:not(.btn-dark):not(.wa-in){display:none}
   nav{gap:10px}
+  .mnav{display:flex;align-items:center;justify-content:space-between;gap:10px;height:38px;font-size:12.5px;border-top:1px solid var(--line)}
+  .mnav a{opacity:.82;white-space:nowrap}
+  .mnav a.on{opacity:1;color:var(--teal);font-weight:600}
   .wa-in{padding:0;width:36px;height:36px;justify-content:center;border-radius:50%}
   .wa-in span{display:none}
   .wa-in svg{width:18px;height:18px}
