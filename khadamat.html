@@ -10,7 +10,7 @@
 </head>
 <body>
 <header><div class="wrap hd">
-  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L21 9 L12 22 L3 9 Z" fill="#238a8a"/><path d="M12 2 L21 9 L12 9 Z" fill="#112638"/><path d="M12 2 L3 9 L12 9 Z" fill="#4fb3b3"/></svg><b>CORENODE</b></a>
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L21 9 L12 22 L3 9 Z" fill="#1f8f8f"/><path d="M12 2 L21 9 L12 9 Z" fill="#0e2434"/><path d="M12 2 L3 9 L12 9 Z" fill="#4fb3b3"/></svg><b>CORENODE</b></a>
   <nav><a href="index.html">الرئيسية</a><a href="aamal.html">الأعمال</a><a href="baqat.html">الباقات</a><a href="khadamat.html" class="on">الخدمات</a><a class="btn-dark" href="https://wa.me/201037596905" target="_blank" rel="noopener">اطلب باقة</a></nav>
 </div></header>
 <section class="page-h"><div class="wrap">
@@ -18,13 +18,13 @@
   <h1>بشتغل على أربع مسارات</h1>
   <p>تقدر تاخد مسار لوحده، أو الباقة اللي فيها الأربعة.</p>
 </div></section><section class="blk"><div class="wrap">
-  <div class="svcs"><div class="svc"><i></i><b>الهوية البصرية</b><p>لوجو، ألوان، وخطوط — شكل واحد ثابت للمحل على كل حاجة.</p></div><div class="svc"><i></i><b>النظام والتصميم</b><p>منيو، كتالوج، كارت ولاء، وصفحة بتحوّل اللي بيشوفك لعميل.</p></div><div class="svc"><i></i><b>المحتوى البصري</b><p>تصوير وريلز وبوستات بتنزل بانتظام، مش كل فترة.</p></div><div class="svc"><i></i><b>الحملات الإعلانية</b><p>إعلانات ممولة على فيسبوك وإنستجرام، بميزانية بتتفق عليها.</p></div></div>
+  <div class="svcs"><div class="svc rv" style="--i:0"><i></i><b>الهوية البصرية</b><p>لوجو، ألوان، وخطوط — شكل واحد ثابت للمحل على كل حاجة.</p></div><div class="svc rv" style="--i:1"><i></i><b>النظام والتصميم</b><p>منيو، كتالوج، كارت ولاء، وصفحة بتحوّل اللي بيشوفك لعميل.</p></div><div class="svc rv" style="--i:0"><i></i><b>المحتوى البصري</b><p>تصوير وريلز وبوستات بتنزل بانتظام، مش كل فترة.</p></div><div class="svc rv" style="--i:1"><i></i><b>الحملات الإعلانية</b><p>إعلانات ممولة على فيسبوك وإنستجرام، بميزانية بتتفق عليها.</p></div></div>
   <div class="band"><div><b>محتاج تعرف تبدأ منين؟</b><span>قول لنا نوع المحل، وإحنا نقولك أنسب مسار.</span></div>
     <a class="btn btn-teal" href="https://wa.me/201037596905" target="_blank" rel="noopener">كلمنا على واتساب</a></div>
 </div></section>
 <footer><div class="wrap">
   <div class="frow">
-    <div class="fbrand"><div class="fb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L21 9 L12 22 L3 9 Z" fill="#238a8a"/><path d="M12 2 L21 9 L12 9 Z" fill="#112638"/><path d="M12 2 L3 9 L12 9 Z" fill="#4fb3b3"/></svg><b>CORENODE</b></div><span>معاك من بند واحد لكل البنود</span></div>
+    <div class="fbrand"><div class="fb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L21 9 L12 22 L3 9 Z" fill="#1f8f8f"/><path d="M12 2 L21 9 L12 9 Z" fill="#0e2434"/><path d="M12 2 L3 9 L12 9 Z" fill="#4fb3b3"/></svg><b>CORENODE</b></div><span>معاك من بند واحد لكل البنود</span></div>
     <div class="fphone">01037596905</div>
   </div>
   <div class="flinks"><a href="index.html">الرئيسية</a><a href="aamal.html">الأعمال</a><a href="baqat.html">الباقات</a><a href="khadamat.html">الخدمات</a><a href="https://wa.me/201037596905" target="_blank" rel="noopener">تواصل</a></div>
@@ -33,6 +33,7 @@
 <a class="wa" href="https://wa.me/201037596905" target="_blank" rel="noopener"><s></s> كلمنا على واتساب</a>
 <script>
 (function () {
+  var root = document.documentElement;
   try {
     var els = [].slice.call(document.querySelectorAll('.rv'));
     if (!('IntersectionObserver' in window)) {
@@ -45,20 +46,62 @@
             io.unobserve(entries[i].target);
           }
         }
-      }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
       els.forEach(function (el) { io.observe(el); });
     }
   } catch (e) {
-    document.documentElement.classList.remove('js');
+    root.classList.remove('js');
   }
 
-  var box = document.getElementById('baBox');
-  var range = document.getElementById('baRange');
-  if (box && range) {
-    var set = function (v) { box.style.setProperty('--pos', v + '%'); };
-    range.addEventListener('input', function () { set(this.value); });
-    set(range.value);
-  }
+  try {
+    var fine = window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+    if (fine) {
+      var cards = [].slice.call(document.querySelectorAll('.card,.oval'));
+      cards.forEach(function (el) {
+        var raf = 0, px = 0, py = 0;
+        var paint = function () {
+          raf = 0;
+          var r = el.getBoundingClientRect();
+          el.style.setProperty('--mx', px + 'px');
+          el.style.setProperty('--my', py + 'px');
+          if (el.classList.contains('card')) {
+            el.style.setProperty('--ry', ((px / r.width - .5) * 7).toFixed(2) + 'deg');
+            el.style.setProperty('--rx', ((.5 - py / r.height) * 7).toFixed(2) + 'deg');
+          }
+        };
+        el.addEventListener('pointermove', function (ev) {
+          var r = el.getBoundingClientRect();
+          px = ev.clientX - r.left;
+          py = ev.clientY - r.top;
+          if (!raf) raf = requestAnimationFrame(paint);
+        }, { passive: true });
+        el.addEventListener('pointerleave', function () {
+          el.style.setProperty('--rx', '0deg');
+          el.style.setProperty('--ry', '0deg');
+        }, { passive: true });
+      });
+    }
+  } catch (e) {}
+
+  try {
+    var box = document.getElementById('baBox');
+    var range = document.getElementById('baRange');
+    if (box && range) {
+      var apply = function (v, touched) {
+        v = Math.max(0, Math.min(100, v));
+        if (v < 4) v = 0;
+        if (v > 96) v = 100;
+        box.style.setProperty('--pos', v + '%');
+        if (touched) box.classList.add('touched');
+      };
+      range.addEventListener('input', function () { apply(+this.value, true); });
+      apply(+range.value, false);
+      range.addEventListener('pointerdown', function () { box.classList.add('grabbing'); });
+      window.addEventListener('pointerup', function () { box.classList.remove('grabbing'); });
+      window.addEventListener('pointercancel', function () { box.classList.remove('grabbing'); });
+      box.addEventListener('dblclick', function () { range.value = 50; apply(50, true); });
+    }
+  } catch (e) {}
 })();
 </script>
 </body>
