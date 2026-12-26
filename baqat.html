@@ -6,6 +6,7 @@
 <title>الباقات — كورنود CORENODE</title>
 <meta name="description" content="كورنود CORENODE — هوية بصرية ومحتوى وإعلانات للمحلات المصرية. نماذج توضيحية للشكل.">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.className += " js";</script>
 </head>
 <body>
 <header><div class="wrap hd">
@@ -31,5 +32,35 @@
   <div class="fbot"><span>© 2026 كورنود — CORENODE</span><a href="privacy.html">الخصوصية</a></div>
 </div></footer>
 <a class="wa" href="https://wa.me/201037596905" target="_blank" rel="noopener"><s></s> كلمنا على واتساب</a>
+<script>
+(function () {
+  try {
+    var els = [].slice.call(document.querySelectorAll('.rv'));
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(function (el) { el.classList.add('in'); });
+    } else {
+      var io = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            entries[i].target.classList.add('in');
+            io.unobserve(entries[i].target);
+          }
+        }
+      }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+      els.forEach(function (el) { io.observe(el); });
+    }
+  } catch (e) {
+    document.documentElement.classList.remove('js');
+  }
+
+  var box = document.getElementById('baBox');
+  var range = document.getElementById('baRange');
+  if (box && range) {
+    var set = function (v) { box.style.setProperty('--pos', v + '%'); };
+    range.addEventListener('input', function () { set(this.value); });
+    set(range.value);
+  }
+})();
+</script>
 </body>
 </html>
