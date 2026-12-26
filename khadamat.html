@@ -101,6 +101,59 @@
       box.addEventListener('dblclick', function () { range.value = 50; apply(50, true); });
     }
   } catch (e) {}
+
+  try {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var carts = [].slice.call(document.querySelectorAll('.cart'));
+    if (carts.length && !reduce) {
+      var tick = false;
+      var paint = function () {
+        tick = false;
+        var vh = window.innerHeight || 1;
+        for (var i = 0; i < carts.length; i++) {
+          var r = carts[i].getBoundingClientRect();
+          if (r.bottom < -140 || r.top > vh + 140) continue;
+          var t = ((r.top + r.height / 2) - vh / 2) / vh;
+          carts[i].style.setProperty('--sy', (t * -22).toFixed(1) + 'px');
+          carts[i].style.setProperty('--sr', (t * 7).toFixed(2) + 'deg');
+        }
+      };
+      var onScroll = function () { if (!tick) { tick = true; requestAnimationFrame(paint); } };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+      paint();
+    }
+  } catch (e) {}
+
+  try {
+    var strip = document.querySelector('.big');
+    if (strip) {
+      var down = false, startX = 0, startL = 0, moved = false;
+      var rtl = getComputedStyle(strip).direction === 'rtl';
+      strip.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        if (strip.scrollWidth <= strip.clientWidth + 4) return;
+        down = true; moved = false; startX = e.clientX; startL = strip.scrollLeft;
+        strip.classList.add('dragging');
+      });
+      window.addEventListener('pointermove', function (e) {
+        if (!down) return;
+        var dx = e.clientX - startX;
+        if (Math.abs(dx) > 4) moved = true;
+        strip.scrollLeft = startL + (rtl ? dx : -dx);
+      }, { passive: true });
+      var stop = function () {
+        if (!down) return;
+        down = false;
+        strip.classList.remove('dragging');
+      };
+      window.addEventListener('pointerup', stop);
+      window.addEventListener('pointercancel', stop);
+      strip.addEventListener('click', function (e) {
+        if (moved) { e.preventDefault(); moved = false; }
+      }, true);
+    }
+  } catch (e) {}
 })();
 </script>
 </body>

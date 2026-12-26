@@ -65,7 +65,27 @@ h2{font-size:23px;font-weight:700;letter-spacing:-.01em;line-height:1.5}
 
 /* ---------- work cards ---------- */
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:28px}
-.card{--a:var(--svc);--ag:rgba(95,194,194,.42);position:relative;border-radius:14px;padding:52px 20px 22px;min-height:232px;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(158deg,#183b50 0%,#0e2434 66%);border:1px solid rgba(255,255,255,.07);border-top:2px solid var(--a);box-shadow:0 20px 44px -38px rgba(14,36,52,.95)}
+.card{--a:var(--svc);--ag:rgba(95,194,194,.42);position:relative;border-radius:16px;padding:0;overflow:hidden;color:#fff;display:flex;flex-direction:column;background:linear-gradient(158deg,#183b50 0%,#0e2434 66%);border:1px solid rgba(255,255,255,.07);border-top:2px solid var(--a);box-shadow:0 20px 44px -38px rgba(14,36,52,.95)}
+.card .cart{position:relative;height:118px;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.08);background:linear-gradient(140deg,#1d455c,#0e2434)}
+.card[data-k=food] .cart{background:linear-gradient(140deg,#5d3037 0%,#33191f 100%)}
+.card[data-k=retail] .cart{background:linear-gradient(140deg,#3b4363 0%,#1e2437 100%)}
+.card[data-k=svc] .cart{background:linear-gradient(140deg,#1d5a63 0%,#0f333f 100%)}
+.card[data-k=edu] .cart{background:linear-gradient(140deg,#2c4670 0%,#16243f 100%)}
+.card .cglow{position:absolute;left:-30%;top:-60%;width:120%;height:220%;background:radial-gradient(closest-side,var(--ag),rgba(0,0,0,0) 72%);animation:cglow 11s ease-in-out infinite alternate;pointer-events:none}
+@keyframes cglow{from{transform:translate3d(-8%,-6%,0) scale(1)}to{transform:translate3d(10%,8%,0) scale(1.18)}}
+@keyframes glowPulse{from{opacity:.5}to{opacity:1}}
+.card .cring{position:absolute;right:-30px;top:-40px;width:140px;height:140px;border-radius:50%;border:1px solid rgba(255,255,255,.20);pointer-events:none;transform:translate3d(0,var(--sy,0px),0) rotate(var(--sr,0deg))}
+.card .cring.b{right:2px;top:2px;width:92px;height:92px;border-color:rgba(255,255,255,.12)}
+.card[data-k=retail] .cring{display:none}
+.card[data-k=retail] .cart:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(45deg,rgba(255,255,255,.10) 0 2px,rgba(255,255,255,0) 2px 15px)}
+.card[data-k=edu] .cart:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.10) 0 1px,rgba(255,255,255,0) 1px 17px),repeating-linear-gradient(90deg,rgba(255,255,255,.10) 0 1px,rgba(255,255,255,0) 1px 17px)}
+.card[data-k=food] .cart:before{content:"";position:absolute;left:50%;top:78%;width:210px;height:210px;margin:-105px 0 0 -105px;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(255,255,255,0) 0 58%,rgba(231,192,140,.30) 58% 59.5%,rgba(255,255,255,0) 59.5% 76%,rgba(231,192,140,.18) 76% 77.5%,rgba(255,255,255,0) 77%)}
+.card[data-k=svc] .cart:before{content:"";position:absolute;left:18%;top:-40%;width:150px;height:150px;border-radius:50%;pointer-events:none;border:1px solid rgba(95,194,194,.35);box-shadow:0 0 0 18px rgba(95,194,194,.07),0 0 0 38px rgba(95,194,194,.045)}
+.card .cshine{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.20) 50%,rgba(255,255,255,0) 62%);transform:translateX(-130%);opacity:0}
+@keyframes cshine{0%{transform:translateX(-130%);opacity:0}18%{opacity:1}100%{transform:translateX(130%);opacity:0}}
+.card .cmark{position:absolute;left:16px;bottom:14px;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:19px;font-weight:700;color:#0b1d29;background:var(--a);box-shadow:0 10px 24px -12px rgba(0,0,0,.7);transition:transform .4s cubic-bezier(.22,.7,.25,1)}
+.card .mlabel{position:absolute;right:16px;bottom:17px;font-size:10px;color:rgba(255,255,255,.66);letter-spacing:.02em}
+.card .cbody{padding:14px 18px 20px;position:relative;display:flex;flex-direction:column;justify-content:flex-end}
 .card[data-k=food]{--a:var(--food);--ag:rgba(233,160,107,.40)}
 .card[data-k=retail]{--a:var(--retail);--ag:rgba(228,193,115,.34)}
 .card[data-k=svc]{--a:var(--svc);--ag:rgba(95,194,194,.34)}
@@ -75,8 +95,8 @@ h2{font-size:23px;font-weight:700;letter-spacing:-.01em;line-height:1.5}
 .card:hover:after{opacity:1}
 .card .sheen{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,0) 36%,rgba(255,255,255,.13) 50%,rgba(255,255,255,0) 64%);transform:translateX(-130%);opacity:0}
 .card:hover .sheen{transform:translateX(130%);opacity:1;transition:transform .95s ease,opacity .5s ease}
-.card .tag{position:absolute;top:15px;right:18px;font-size:10.5px;padding:3px 10px;border-radius:20px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:rgba(255,255,255,.92);white-space:nowrap}
-.card .badge{position:absolute;top:15px;left:18px;font-size:10px;padding:3px 9px;border-radius:20px;background:rgba(255,255,255,.12);color:#fff;white-space:nowrap}
+.card .tag{position:absolute;top:13px;right:14px;z-index:3;font-size:10.5px;padding:3px 10px;border-radius:20px;border:1px solid rgba(255,255,255,.34);background:rgba(8,18,26,.45);color:#fff;white-space:nowrap;backdrop-filter:blur(2px)}
+.card .badge{position:absolute;top:13px;left:14px;z-index:3;font-size:10px;padding:3px 9px;border-radius:20px;background:rgba(8,18,26,.45);border:1px solid rgba(255,255,255,.30);color:#fff;white-space:nowrap;backdrop-filter:blur(2px)}
 .card .ghost{position:absolute;bottom:-30px;left:10px;font-size:66px;font-weight:700;color:var(--a);opacity:.09;white-space:nowrap;letter-spacing:.02em;line-height:1;pointer-events:none}
 .card .brandrow{position:relative;display:flex;align-items:center;gap:8px;margin-bottom:11px}
 .card .mark{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-size:15px;font-weight:600;color:var(--a);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16)}
@@ -88,11 +108,15 @@ h2{font-size:23px;font-weight:700;letter-spacing:-.01em;line-height:1.5}
 .card:hover .ghost{opacity:.14;transform:translateY(-4px)}
 .card .ghost{transition:opacity .35s ease,transform .45s cubic-bezier(.22,.7,.25,1)}
 .card .mark{transition:background .3s ease,color .3s ease,transform .35s cubic-bezier(.22,.7,.25,1)}
-.card:hover .mark{background:var(--a);color:#0e2434;transform:scale(1.06)}
+.card:hover .cmark{transform:scale(1.08) rotate(-3deg)}
+.card:hover .cshine{animation:cshine .95s ease}
 .card:hover{border-color:rgba(255,255,255,.16)}
 
 /* ---------- project ovals ---------- */
 .big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:32px}
+.big.dragging{cursor:grabbing;scroll-snap-type:none}
+.big .oval,.big .oval *{-webkit-user-drag:none;user-select:none}
+.big.dragging .oval{transition:none}
 .oval{--o1:#112638;--o2:#1c3d54;--oa:#5fc2c2;--oag:rgba(95,194,194,.34);position:relative;border-radius:50%/38%;overflow:hidden;min-height:452px;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:74px 72px 58px;text-align:center;background:radial-gradient(130% 120% at 50% 0%,var(--o2) 0%,var(--o1) 70%);border:1px solid rgba(255,255,255,.07);transition:transform .45s cubic-bezier(.22,.7,.25,1),box-shadow .45s,border-color .35s}
 .oval[data-k=restaurant]{--o1:#4e222b;--o2:#7c3a3c;--oa:#e7c08c;--oag:rgba(231,192,140,.34)}
 .oval[data-k=retail]{--o1:#22283d;--o2:#39415f;--oa:#e4c173;--oag:rgba(228,193,115,.30)}
@@ -182,7 +206,9 @@ footer{background:var(--pale);border-top:1px solid var(--line);padding:34px 0 78
   .hd{height:62px}
   .wrap{padding:0 18px}
   .grid{grid-template-columns:1fr;gap:16px}
-  .card{padding:48px 18px 20px;min-height:214px}
+  .card .cart{height:104px}
+  .card .cbody{padding:12px 16px 18px}
+  .card .cmark{width:38px;height:38px;font-size:17px}
   .big .oval{width:90%;min-height:392px;padding:58px 32px 44px;border-radius:50%/36%}
   .oval .oname{font-size:20px}
   .oval .oline{font-size:12px;max-width:228px}
@@ -202,7 +228,10 @@ footer{background:var(--pale);border-top:1px solid var(--line);padding:34px 0 78
 
 /* ---------- motion (transform + opacity only) ---------- */
 @media (prefers-reduced-motion: no-preference){
-  .js .rv{opacity:0;transform:translateY(16px);transition:opacity .5s cubic-bezier(.22,.7,.25,1),transform .58s cubic-bezier(.22,.7,.25,1);transition-delay:calc(var(--i,0) * 70ms)}
+  .js .rv{opacity:0;transform:translateY(38px) scale(.965);transition:opacity .62s cubic-bezier(.22,.7,.25,1),transform .8s cubic-bezier(.22,.7,.25,1);transition-delay:calc(var(--i,0) * 85ms)}
+  .js .card.in .cshine{animation:cshine 1.15s cubic-bezier(.3,.6,.3,1) .18s 1}
+  .js .card.in .cmark{animation:pop .6s cubic-bezier(.2,.9,.3,1) .1s 1}
+  @keyframes pop{0%{transform:scale(.6);opacity:.2}60%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
   .js .rv.in{opacity:1;transform:none}
   .js .big .oval.rv{transform:translateY(20px) scale(.972);transition-duration:.7s,.78s;transition-delay:calc(var(--i,0) * 90ms)}
   .js .big .oval.rv.in{transform:scale(1)}
@@ -216,12 +245,21 @@ footer{background:var(--pale);border-top:1px solid var(--line);padding:34px 0 78
   @keyframes drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(60px,40px,0)}}
 }
 @media (prefers-reduced-motion: reduce){
-  .js .rv,.js .rv.in,.js .big .oval.rv,.js .big .oval.rv.in,.hh .w,.hero .aura{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
+  .js .rv{opacity:0;transform:none!important;transition:opacity .45s ease;transition-delay:0s}
+  .js .rv.in{opacity:1;transform:none!important}
+  .js .big .oval.rv,.js .big .oval.rv.in{transform:none!important;transition:opacity .45s ease}
+  .hh .w,.hero .aura,.marq-t{animation:none!important;transform:none!important}
+  .card .cglow{animation:glowPulse 9s ease-in-out infinite alternate!important;transform:none!important}
+  .card .cring{transform:none!important}
+  .card .cshine,.card.in .cshine{animation:none!important;opacity:0!important}
+  .card.in .cmark{animation:none!important}
   .card:hover,.oval:hover,.pack:hover,.btn:hover{transform:none!important}
   .card .sheen,.oval .sheen{display:none}
-  .marq-t{animation:none!important;transform:none!important}
   .js .shead.rv.in h2:after{transform:scaleX(1);transition:none}
   .btn-teal:after{display:none}
+  /* keep colour response so cards still react without movement */
+  .card:hover{border-color:var(--a)!important;box-shadow:0 22px 48px -34px rgba(14,36,52,.95)!important}
+  .card:hover .cmark{transform:none!important;background:#fff!important}
 }
 
 /* ---------- قبل وبعد ---------- */
